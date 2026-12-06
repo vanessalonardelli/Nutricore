@@ -248,6 +248,53 @@ input.sw:checked:focus { background:var(--lime); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .spinner { width:20px; height:20px; border:2px solid var(--b2); border-top-color:var(--lime); border-radius:50%; animation:spin .8s linear infinite; display:inline-block; vertical-align:middle; margin-right:8px; }
 
+/* ── SELETOR PRÓPRIO ── */
+select.nc-nativo { display:none !important; }
+.nc-select { width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--s3); border:1.5px solid transparent; border-radius:14px; color:var(--tx); font-family:var(--fm); font-size:16px; font-weight:500; padding:13px 16px; cursor:pointer; text-align:left; -webkit-appearance:none; }
+.nc-select:focus-visible, .nc-select.aberto { border-color:var(--lime); outline:none; }
+.nc-select .nc-val { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.nc-select .nc-val.vazio { color:var(--gr2); }
+.nc-select svg { width:14px; height:14px; flex-shrink:0; color:var(--grey); transition:transform .2s; }
+.nc-select.aberto svg { transform:rotate(180deg); }
+.nc-fundo { position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:400; display:flex; align-items:flex-end; justify-content:center; opacity:0; transition:opacity .2s; }
+.nc-fundo.on { opacity:1; }
+.nc-folha { width:100%; max-width:520px; max-height:72vh; background:var(--s1); border:1px solid var(--b2); border-bottom:0; border-radius:24px 24px 0 0; padding:10px 10px calc(16px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column; transform:translateY(30px); transition:transform .2s; }
+.nc-fundo.on .nc-folha { transform:translateY(0); }
+.nc-pegador { width:40px; height:4px; border-radius:4px; background:var(--b2); margin:4px auto 10px; }
+.nc-folha-tit { font-size:13px; font-weight:600; color:var(--grey); padding:0 10px 8px; }
+.nc-lista { overflow-y:auto; display:flex; flex-direction:column; gap:2px; }
+.nc-grupo { font-size:12px; font-weight:600; color:var(--limt); padding:12px 12px 4px; }
+.nc-op { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:14px 12px; border:0; border-radius:14px; background:none; color:var(--tx); font-family:var(--fm); font-size:16px; text-align:left; cursor:pointer; }
+.nc-op:active { background:var(--s3); }
+.nc-op.sel { background:var(--limd); color:var(--limt); font-weight:600; }
+.nc-op .nc-marca { width:22px; height:22px; border-radius:50%; border:2px solid var(--gr2); flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+.nc-op.sel .nc-marca { border-color:var(--lime); background:var(--lime); }
+.nc-op.sel .nc-marca::after { content:""; width:8px; height:8px; border-radius:50%; background:#000; }
+
+/* ── JANELA DE CONFIRMAÇÃO ── */
+.nc-modal-fundo { position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:450; display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; transition:opacity .2s; }
+.nc-modal-fundo.on { opacity:1; }
+.nc-modal { width:100%; max-width:360px; background:var(--s1); border:1px solid var(--b2); border-radius:24px; padding:24px; transform:scale(.96); transition:transform .2s; }
+.nc-modal-fundo.on .nc-modal { transform:scale(1); }
+.nc-modal h3 { font-family:var(--fh); font-weight:400; font-size:26px; text-transform:uppercase; letter-spacing:.5px; line-height:1.1; color:var(--tx); }
+.nc-modal p { font-size:15px; color:var(--grey); margin-top:8px; line-height:1.45; }
+.nc-modal-bts { display:flex; gap:10px; margin-top:22px; }
+.nc-modal-bts .btn { height:48px; }
+
+/* ── CHAVE DE SUBTELAS ── */
+.seg { display:flex; gap:4px; background:var(--s2); border:1px solid var(--b); border-radius:999px; padding:4px; margin-bottom:16px; }
+.seg button { flex:1; height:40px; border:0; border-radius:999px; background:none; color:var(--grey); font-family:var(--fm); font-size:15px; font-weight:600; cursor:pointer; }
+.seg button.on { background:var(--lime); color:#000; box-shadow:0 0 14px rgba(200,255,0,.3); }
+.sub { display:none; }
+.sub.on { display:block; }
+.mini3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.mini3 .gb-v { font-size:22px; }
+
+.ctitle-sel { display:inline-flex; align-items:center; gap:8px; background:none; border:0; padding:4px 0; margin-bottom:10px; color:var(--tx); font-family:var(--fm); font-size:16px; font-weight:600; cursor:pointer; }
+.ctitle-sel svg { width:12px; height:12px; color:var(--limt); transition:transform .2s; }
+.ctitle-sel.aberto svg { transform:rotate(180deg); }
+.ctitle-sel:focus-visible { outline:2px solid var(--lime); outline-offset:4px; border-radius:6px; }
+
 /* ── MODO CLARO ── */
 body.light { --s1:#ffffff; --s2:#f2f4f6; --s3:#e9edf1; --s4:#dde3e8; --b:rgba(0,0,0,.08); --b2:rgba(0,0,0,.14);
   --grey:#5b6474; --gr2:#98a1b0; --tx:#121519; --limt:#5d7d00; --bar:rgba(243,245,242,.95); --grid:rgba(0,0,0,.035); --bg:#f3f5f2;
@@ -304,8 +351,8 @@ body.light .card-lime { background:linear-gradient(160deg,#fff,rgba(200,255,0,.0
     <!-- FORM LOGIN -->
     <div id="form-login" class="login-form on">
       <div id="login-err" class="login-err"></div>
-      <div class="login-fg"><input id="l-email" class="login-input" type="email" placeholder="E-mail" aria-label="E-mail" inputmode="email" autocomplete="email"></div>
-      <div class="login-fg"><input id="l-pass" class="login-input" type="password" placeholder="Senha" aria-label="Senha" autocomplete="current-password"></div>
+      <div class="login-fg"><input id="l-email" class="login-input" oninput="limparErro('login')" type="email" placeholder="E-mail" aria-label="E-mail" inputmode="email" autocomplete="email"></div>
+      <div class="login-fg"><input id="l-pass" class="login-input" oninput="limparErro('login')" type="password" placeholder="Senha" aria-label="Senha" autocomplete="current-password"></div>
       <span class="login-forgot" onclick="doForgot()">Esqueci minha senha</span>
       <button class="login-btn" id="btn-login" onclick="doLogin()">Entrar</button>
       <p class="auth-alt auth-switch">Não tem conta? <span class="auth-link" onclick="switchTab('register')">Criar conta</span></p>
@@ -314,9 +361,9 @@ body.light .card-lime { background:linear-gradient(160deg,#fff,rgba(200,255,0,.0
     <!-- FORM CADASTRO -->
     <div id="form-register" class="login-form">
       <div id="register-err" class="login-err"></div>
-      <div class="login-fg"><input id="r-name" class="login-input" type="text" placeholder="Nome" aria-label="Nome" autocomplete="name"></div>
-      <div class="login-fg"><input id="r-email" class="login-input" type="email" placeholder="E-mail" aria-label="E-mail" inputmode="email" autocomplete="email"></div>
-      <div class="login-fg"><input id="r-pass" class="login-input" type="password" placeholder="Senha" aria-label="Senha" autocomplete="new-password" oninput="checarSenha()" aria-describedby="pass-rules"></div>
+      <div class="login-fg"><input id="r-name" class="login-input" oninput="limparErro('register')" type="text" placeholder="Nome" aria-label="Nome" autocomplete="name"></div>
+      <div class="login-fg"><input id="r-email" class="login-input" oninput="limparErro('register')" type="email" placeholder="E-mail" aria-label="E-mail" inputmode="email" autocomplete="email"></div>
+      <div class="login-fg"><input id="r-pass" class="login-input" type="password" placeholder="Senha" aria-label="Senha" autocomplete="new-password" oninput="checarSenha();limparErro('register')" aria-describedby="pass-rules"></div>
       <ul class="pass-rules" id="pass-rules">
         <li data-regra="tam">8 ou mais caracteres</li>
         <li data-regra="mai">Uma letra maiúscula</li>
@@ -361,8 +408,6 @@ body.light .card-lime { background:linear-gradient(160deg,#fff,rgba(200,255,0,.0
   <button class="nb on" onclick="pg('dash')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Painel</button>
   <button class="nb" onclick="pg('alimentos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 4 0V3"/><path d="M9 11v10"/><path d="M17 3c-2 1-3 3.5-3 6.5V13h3v8"/></svg>Alimentos</button>
   <button class="nb" onclick="pg('atividade')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7z"/></svg>Treino</button>
-  <button class="nb" onclick="pg('gordura')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="2" transform="rotate(-45 12 12)"/><path d="m9.5 9.5 1.5 1.5M12.5 6.5 14 8M6.5 12.5 8 14"/></svg><span>Composição<br>corporal</span></button>
-  <button class="nb" onclick="pg('graficos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="7" rx="1"/><rect x="11" y="6" width="3" height="12" rx="1"/><rect x="16" y="13" width="3" height="5" rx="1"/></svg>Gráficos</button>
   <button class="nb" onclick="pg('perfil')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>Perfil</button>
 </nav>
 
@@ -370,7 +415,9 @@ body.light .card-lime { background:linear-gradient(160deg,#fff,rgba(200,255,0,.0
 
   <!-- DASHBOARD -->
   <div id="page-dash" class="page on">
-    <div class="ph"><div class="ph-tag" id="d-hello">Visão geral</div><div class="ph-title">Hoje</div></div>
+    <div class="ph"><div class="ph-tag" id="d-hello">Visão geral</div><div class="ph-title">Painel</div></div>
+    <div class="seg" role="tablist" id="seg-dash"><button class="on" role="tab" onclick="subPg('dash','hoje',this)">Hoje</button><button role="tab" onclick="subPg('dash','hist',this)">Histórico</button></div>
+    <div class="sub on" id="dash-hoje">
     <div class="stats-row">
       <div class="stat-box lime">
         <div class="stat-tag">Ingerido</div>
@@ -420,11 +467,44 @@ body.light .card-lime { background:linear-gradient(160deg,#fff,rgba(200,255,0,.0
       <div class="ctitle">Atividades</div>
       <div id="d-acts"><div class="empty">Nenhuma atividade</div></div>
     </div>
+    </div>
+    <div class="sub" id="dash-hist">
+      <div class="card">
+        <label for="h-periodo" style="display:none">Período do histórico</label>
+        <select id="h-periodo" data-nc-manual="1" class="nc-nativo" onchange="renderCharts()">
+          <option value="7">Últimos 7 dias</option>
+          <option value="mes">Este mês</option>
+        </select>
+        <button type="button" class="ctitle-sel" id="h-periodo-bt" aria-haspopup="listbox" onclick="abrirFolha(q('h-periodo'))"><span id="h-periodo-txt">Últimos 7 dias</span><svg viewBox="0 0 12 8" aria-hidden="true"><path fill="currentColor" d="M6 8L0 0h12z"/></svg></button>
+        <div class="chart-wrap"><canvas id="ch-sem"></canvas></div>
+        <div id="ch-sem-info" class="help" style="margin-top:10px;text-align:center">—</div>
+      </div>
+      <div class="card">
+        <div class="ctitle" id="h-med-tit">Média da semana</div>
+        <div class="mini3">
+          <div class="gb"><div class="gb-v" id="h-med-in" style="color:var(--limt)">—</div><div class="gb-l">Ingerido/dia</div></div>
+          <div class="gb"><div class="gb-v" id="h-med-out" style="color:var(--red)">—</div><div class="gb-l">Gasto/dia</div></div>
+          <div class="gb"><div class="gb-v" id="h-dias">—</div><div class="gb-l">Dias com registro</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ctitle">Consumo vs. meta</div>
+        <div class="chart-wrap"><canvas id="ch-gauge"></canvas></div>
+        <div id="h-gauge-info" class="help" style="margin-top:10px;text-align:center">—</div>
+      </div>
+      <div class="card">
+        <div class="ctitle">Distribuição de macros</div>
+        <div class="chart-wrap"><canvas id="ch-mac"></canvas></div>
+        <div id="h-mac-info" class="help" style="margin-top:10px;text-align:center">—</div>
+      </div>
+    </div>
   </div>
 
   <!-- PERFIL -->
   <div id="page-perfil" class="page">
-    <div class="ph"><div class="ph-tag">Seu corpo e sua meta</div><div class="ph-title">Perfil</div></div>
+    <div class="ph"><div class="ph-tag">Medidas, metas e composição</div><div class="ph-title">Perfil</div></div>
+    <div class="seg" role="tablist" id="seg-perfil"><button class="on" role="tab" onclick="subPg('perfil','med',this)">Medidas</button><button role="tab" onclick="subPg('perfil','comp',this)">Composição</button></div>
+    <div class="sub on" id="perfil-med">
     <div class="card card-lime">
       <div class="ctitle">Medidas e objetivo</div>
       <div class="row3">
@@ -467,6 +547,84 @@ body.light .card-lime { background:linear-gradient(160deg,#fff,rgba(200,255,0,.0
         <div class="gb" id="gb-gain"><div class="gb-v" id="g-gain">—</div><div class="gb-l" style="color:var(--cyan)">Ganho</div></div>
       </div>
       <div id="p-mrec" class="tip" style="text-align:center">Preencha os dados acima</div>
+    </div>
+    </div>
+    <div class="sub" id="perfil-comp">
+    <div class="card">
+      <div class="ctitle">Método de cálculo</div>
+      <div class="fg"><label for="bf-method">Método</label>
+        <select id="bf-method" onchange="tglBF()">
+          <option value="navy">U.S. Navy (circunferências)</option>
+          <option value="jp">Jackson-Pollock 3 dobras</option>
+          <option value="bmi">Estimativa por IMC</option>
+        </select>
+      </div>
+      <div id="bf-navy">
+        <div class="info-box info-cyan">Usa fita métrica. Boa precisão sem equipamentos.</div>
+        <div class="row2">
+          <div class="fg"><label for="bf-sex">Base de cálculo</label><select id="bf-sex" onchange="tglHip()"><option value="M">Masculina</option><option value="F">Feminina</option></select></div>
+          <div class="fg"><label for="bf-h">Altura (cm)</label><input type="number" id="bf-h" placeholder="cm" inputmode="numeric"></div>
+        </div>
+        <div class="fg"><label for="bf-w">Cintura / abdômen (cm)</label><input type="number" id="bf-w" placeholder="cm" inputmode="decimal" step="0.1"></div>
+        <div class="fg"><label for="bf-n">Pescoço (cm)</label><input type="number" id="bf-n" placeholder="cm" inputmode="decimal" step="0.1"></div>
+        <div class="fg" id="bf-hipr" style="display:none"><label for="bf-hip">Quadril (cm)</label><input type="number" id="bf-hip" placeholder="cm" inputmode="decimal" step="0.1"></div>
+      </div>
+      <div id="bf-jp" style="display:none">
+        <div class="info-box info-lime">Requer adipômetro. Alta precisão.</div>
+        <div class="row2">
+          <div class="fg"><label for="jp-sex">Base de cálculo</label><select id="jp-sex" onchange="updJP()"><option value="M">Masculina</option><option value="F">Feminina</option></select></div>
+          <div class="fg"><label for="jp-age">Idade</label><input type="number" id="jp-age" placeholder="anos" inputmode="numeric"></div>
+        </div>
+        <div class="help" style="margin-bottom:10px">Dobras cutâneas (mm)</div>
+        <div class="row3">
+          <div class="fg"><label id="jp-l1" for="jp-s1">Peitoral</label><input type="number" id="jp-s1" placeholder="mm" inputmode="decimal" step="0.5"></div>
+          <div class="fg"><label id="jp-l2" for="jp-s2">Abdominal</label><input type="number" id="jp-s2" placeholder="mm" inputmode="decimal" step="0.5"></div>
+          <div class="fg"><label id="jp-l3" for="jp-s3">Coxa</label><input type="number" id="jp-s3" placeholder="mm" inputmode="decimal" step="0.5"></div>
+        </div>
+      </div>
+      <div id="bf-bmif" style="display:none">
+        <div class="info-box info-org">Estimativa via IMC. Menos precisa.</div>
+        <div class="row2">
+          <div class="fg"><label for="bmi-sex">Base de cálculo</label><select id="bmi-sex"><option value="M">Masculina</option><option value="F">Feminina</option></select></div>
+          <div class="fg"><label for="bmi-age">Idade</label><input type="number" id="bmi-age" placeholder="anos" inputmode="numeric"></div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label for="bmi-w">Peso (kg)</label><input type="number" id="bmi-w" placeholder="kg" inputmode="decimal" step="0.1"></div>
+          <div class="fg"><label for="bmi-h">Altura (cm)</label><input type="number" id="bmi-h" placeholder="cm" inputmode="numeric"></div>
+        </div>
+      </div>
+      <div class="div"></div>
+      <button class="btn btn-lime" onclick="calcBF()">Calcular % de gordura</button>
+    </div>
+    <div class="bf-res" id="bf-res">
+      <div class="bf-ml" id="bf-ml">—</div>
+      <div class="bf-num" id="bf-pct">—%</div>
+      <div class="bf-bdg" id="bf-bdg">—</div>
+      <div class="bf-scale" id="bf-sc"></div>
+      <div class="bf-sts" id="bf-sts"></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Tabela de referência</div>
+      <div class="ref-table">
+        <div>
+          <div class="ref-head">Base masculina</div>
+          <div><span style="color:var(--limt)">Atleta</span> — 6 a 13%</div>
+          <div><span style="color:#90e060">Ótimo</span> — 14 a 17%</div>
+          <div><span style="color:#ffd166">Bom</span> — 18 a 24%</div>
+          <div><span style="color:var(--org)">Acima</span> — 25 a 29%</div>
+          <div><span style="color:var(--red)">Obesidade</span> — 30%+</div>
+        </div>
+        <div>
+          <div class="ref-head">Base feminina</div>
+          <div><span style="color:var(--limt)">Atleta</span> — 14 a 20%</div>
+          <div><span style="color:#90e060">Ótimo</span> — 21 a 24%</div>
+          <div><span style="color:#ffd166">Bom</span> — 25 a 31%</div>
+          <div><span style="color:var(--org)">Acima</span> — 32 a 39%</div>
+          <div><span style="color:var(--red)">Obesidade</span> — 40%+</div>
+        </div>
+      </div>
+    </div>
+  
     </div>
   </div>
 
@@ -637,9 +795,9 @@ body.light .card-lime { background:linear-gradient(160deg,#fff,rgba(200,255,0,.0
         <div class="fg"><label for="a-met">MET</label><input type="number" id="a-met" placeholder="Ex: 7.5" inputmode="decimal" step="0.5" min="1" oninput="prvAct()"></div>
       </div>
       <div style="padding:16px;background:var(--redd);border:1px solid rgba(255,59,48,.3);border-radius:18px;text-align:center;margin-bottom:14px">
-        <div class="help" style="margin-bottom:4px">Estimativa de gasto</div>
+        <div class="help" style="margin-bottom:4px">Calorias que você vai gastar (estimativa)</div>
         <div id="a-prev" style="font-family:var(--fh);font-size:50px;color:var(--red);line-height:1.05">—</div>
-        <div class="help" style="margin-top:2px">kcal</div>
+        <div class="help" style="margin-top:2px">kcal queimadas</div>
       </div>
       <button class="btn btn-lime" onclick="addAct()">Registrar atividade</button>
     </div>
@@ -654,99 +812,6 @@ body.light .card-lime { background:linear-gradient(160deg,#fff,rgba(200,255,0,.0
       <div class="div"></div>
       <button class="btn btn-red btn-sm" onclick="clrActs()">Limpar tudo</button>
     </div>
-  </div>
-
-  <!-- GORDURA -->
-  <div id="page-gordura" class="page">
-    <div class="ph"><div class="ph-tag">Percentual de gordura</div><div class="ph-title">Composição corporal</div></div>
-    <div class="card">
-      <div class="ctitle">Método de cálculo</div>
-      <div class="fg"><label for="bf-method">Método</label>
-        <select id="bf-method" onchange="tglBF()">
-          <option value="navy">U.S. Navy (circunferências)</option>
-          <option value="jp">Jackson-Pollock 3 dobras</option>
-          <option value="bmi">Estimativa por IMC</option>
-        </select>
-      </div>
-      <div id="bf-navy">
-        <div class="info-box info-cyan">Usa fita métrica. Boa precisão sem equipamentos.</div>
-        <div class="row2">
-          <div class="fg"><label for="bf-sex">Base de cálculo</label><select id="bf-sex" onchange="tglHip()"><option value="M">Masculina</option><option value="F">Feminina</option></select></div>
-          <div class="fg"><label for="bf-h">Altura (cm)</label><input type="number" id="bf-h" placeholder="cm" inputmode="numeric"></div>
-        </div>
-        <div class="fg"><label for="bf-w">Cintura / abdômen (cm)</label><input type="number" id="bf-w" placeholder="cm" inputmode="decimal" step="0.1"></div>
-        <div class="fg"><label for="bf-n">Pescoço (cm)</label><input type="number" id="bf-n" placeholder="cm" inputmode="decimal" step="0.1"></div>
-        <div class="fg" id="bf-hipr" style="display:none"><label for="bf-hip">Quadril (cm)</label><input type="number" id="bf-hip" placeholder="cm" inputmode="decimal" step="0.1"></div>
-      </div>
-      <div id="bf-jp" style="display:none">
-        <div class="info-box info-lime">Requer adipômetro. Alta precisão.</div>
-        <div class="row2">
-          <div class="fg"><label for="jp-sex">Base de cálculo</label><select id="jp-sex" onchange="updJP()"><option value="M">Masculina</option><option value="F">Feminina</option></select></div>
-          <div class="fg"><label for="jp-age">Idade</label><input type="number" id="jp-age" placeholder="anos" inputmode="numeric"></div>
-        </div>
-        <div class="help" style="margin-bottom:10px">Dobras cutâneas (mm)</div>
-        <div class="row3">
-          <div class="fg"><label id="jp-l1" for="jp-s1">Peitoral</label><input type="number" id="jp-s1" placeholder="mm" inputmode="decimal" step="0.5"></div>
-          <div class="fg"><label id="jp-l2" for="jp-s2">Abdominal</label><input type="number" id="jp-s2" placeholder="mm" inputmode="decimal" step="0.5"></div>
-          <div class="fg"><label id="jp-l3" for="jp-s3">Coxa</label><input type="number" id="jp-s3" placeholder="mm" inputmode="decimal" step="0.5"></div>
-        </div>
-      </div>
-      <div id="bf-bmif" style="display:none">
-        <div class="info-box info-org">Estimativa via IMC. Menos precisa.</div>
-        <div class="row2">
-          <div class="fg"><label for="bmi-sex">Base de cálculo</label><select id="bmi-sex"><option value="M">Masculina</option><option value="F">Feminina</option></select></div>
-          <div class="fg"><label for="bmi-age">Idade</label><input type="number" id="bmi-age" placeholder="anos" inputmode="numeric"></div>
-        </div>
-        <div class="row2">
-          <div class="fg"><label for="bmi-w">Peso (kg)</label><input type="number" id="bmi-w" placeholder="kg" inputmode="decimal" step="0.1"></div>
-          <div class="fg"><label for="bmi-h">Altura (cm)</label><input type="number" id="bmi-h" placeholder="cm" inputmode="numeric"></div>
-        </div>
-      </div>
-      <div class="div"></div>
-      <button class="btn btn-lime" onclick="calcBF()">Calcular % de gordura</button>
-    </div>
-    <div class="bf-res" id="bf-res">
-      <div class="bf-ml" id="bf-ml">—</div>
-      <div class="bf-num" id="bf-pct">—%</div>
-      <div class="bf-bdg" id="bf-bdg">—</div>
-      <div class="bf-scale" id="bf-sc"></div>
-      <div class="bf-sts" id="bf-sts"></div>
-    </div>
-    <div class="card">
-      <div class="ctitle">Tabela de referência</div>
-      <div class="ref-table">
-        <div>
-          <div class="ref-head">Base masculina</div>
-          <div><span style="color:var(--limt)">Atleta</span> — 6 a 13%</div>
-          <div><span style="color:#90e060">Ótimo</span> — 14 a 17%</div>
-          <div><span style="color:#ffd166">Bom</span> — 18 a 24%</div>
-          <div><span style="color:var(--org)">Acima</span> — 25 a 29%</div>
-          <div><span style="color:var(--red)">Obesidade</span> — 30%+</div>
-        </div>
-        <div>
-          <div class="ref-head">Base feminina</div>
-          <div><span style="color:var(--limt)">Atleta</span> — 14 a 20%</div>
-          <div><span style="color:#90e060">Ótimo</span> — 21 a 24%</div>
-          <div><span style="color:#ffd166">Bom</span> — 25 a 31%</div>
-          <div><span style="color:var(--org)">Acima</span> — 32 a 39%</div>
-          <div><span style="color:var(--red)">Obesidade</span> — 40%+</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- GRÁFICOS -->
-  <div id="page-graficos" class="page">
-    <div class="ph"><div class="ph-tag">Análise</div><div class="ph-title">Gráficos</div></div>
-    <div class="card">
-      <div class="ctitle">Últimos 7 dias</div>
-      <div class="chart-wrap"><canvas id="ch-sem"></canvas></div>
-      <div id="ch-sem-info" class="help" style="margin-top:10px;text-align:center">—</div>
-    </div>
-    <div class="card"><div class="ctitle">Calorias</div><div class="chart-wrap"><canvas id="ch-cal"></canvas></div></div>
-    <div class="card"><div class="ctitle">Distribuição de macros</div><div class="chart-wrap"><canvas id="ch-mac"></canvas></div></div>
-    <div class="card"><div class="ctitle">Macros por alimento</div><div class="chart-wrap2"><canvas id="ch-foods"></canvas></div></div>
-    <div class="card"><div class="ctitle">Consumo vs. meta</div><div class="chart-wrap"><canvas id="ch-gauge"></canvas></div></div>
   </div>
 
 </div>
@@ -855,6 +920,26 @@ async function sincronizarNuvem() {
     updDash();
   } catch (e) {
     console.log('Dados do dia na nuvem indisponíveis');
+  }
+
+  // Histórico do mês: busca na nuvem os registros desde o dia 1 e guarda no aparelho
+  try {
+    const inicio = hoje().slice(0, 8) + '01';
+    const [sf, sa] = await Promise.all([
+      comLimite(getDocs(query(collection(db, 'users', uid, 'foods'), where('data', '>=', inicio))), 10000),
+      comLimite(getDocs(query(collection(db, 'users', uid, 'activities'), where('data', '>=', inicio))), 10000)
+    ]);
+    if (uid !== window._uid) return;
+    const hist = {};
+    const dia = d => (hist[d] = hist[d] || { f: [], a: [] });
+    sf.docs.forEach(d => { const x = d.data(); if (!x.data) return;
+      dia(x.data).f.push({ calorias: Number(x.cal) || 0, proteina: Number(x.prot) || 0, carboidrato: Number(x.carb) || 0, gordura: Number(x.fat) || 0 }); });
+    sa.docs.forEach(d => { const x = d.data(); if (!x.data) return;
+      dia(x.data).a.push({ caloriasGastas: Number(x.kcal) || 0 }); });
+    salvarHistoricoNuvem(hist);
+    if (document.getElementById('page-dash').classList.contains('on')) renderCharts();
+  } catch (e) {
+    console.log('Histórico do mês na nuvem indisponível');
   }
 }
 
@@ -1004,9 +1089,19 @@ function roomPorData(nomeFuncao,dia){
   try{return JSON.parse(RoomDB[nomeFuncao](window._uid,dia));}catch(e){return [];}
 }
 
+// Histórico do mês vindo da nuvem, guardado no aparelho.
+// É usado só para os dias que não estão no banco local (ex.: depois de reinstalar ou em outro aparelho).
+function chaveHist(){return 'nc_hist_nuvem_'+window._uid;}
+function lerHistoricoNuvem(){try{return JSON.parse(localStorage.getItem(chaveHist())||'{}');}catch(e){return {};}}
+function salvarHistoricoNuvem(h){try{localStorage.setItem(chaveHist(),JSON.stringify(h));}catch(e){}}
+
 function resumoDoDia(dia){
-  const f=roomPorData('buscarAlimentosPorData',dia);
-  const a=roomPorData('buscarAtividadesPorData',dia);
+  let f=roomPorData('buscarAlimentosPorData',dia);
+  let a=roomPorData('buscarAtividadesPorData',dia);
+  if(dia!==hoje()){
+    const nuvem=lerHistoricoNuvem()[dia];
+    if(nuvem){ if(!f.length)f=nuvem.f||[]; if(!a.length)a=nuvem.a||[]; }
+  }
   const soma=campo=>f.reduce((t,x)=>t+(Number(x[campo])||0),0);
   return {
     f,a,
@@ -1047,7 +1142,7 @@ function lerPerfilDoRoom(){
 // ═══ NOME SOCIAL E SEXO INFORMADO ═══
 // O banco do aparelho (Room) continua recebendo só M/F em "sex" (a base dos cálculos).
 // Nome social e sexo informado ficam no Firestore e numa cópia local.
-const EXTRAS=['usarSocial','nomeSocial','genero','generoOutro'];
+const EXTRAS=['usarSocial','nomeSocial','genero','generoOutro','medidas'];
 
 function mesclarExtras(src){
   if(!ST.profile||!src)return;
@@ -1075,7 +1170,7 @@ function baseCalc(){
   const s=q('p-sx').value;
   if(s==='M'||s==='F')return s;
   if(s==='NB'||s==='O')return q('p-base').value;
-  return normSexo(ST.profile&&ST.profile.sex);
+  return ''; // Prefiro não informar: usa a estimativa neutra
 }
 
 function tglGenero(){
@@ -1164,6 +1259,115 @@ function removerItem(colecao,item){
   }catch(e){}
 }
 
+// ═══ LIMITES DOS CAMPOS ═══
+// Lê um número e confere se está numa faixa realista. Mostra aviso e retorna null se não estiver.
+function numEmFaixa(id,min,max,nome,unidade,obrigatorio=true){
+  const bruto=String(q(id).value).replace(',','.').trim();
+  if(bruto===''){ if(obrigatorio){toast('Preencha '+nome,true);q(id).focus();} return null; }
+  const v=parseFloat(bruto);
+  if(!isFinite(v)||v<min||v>max){
+    toast(`${nome[0].toUpperCase()+nome.slice(1)} deve ficar entre ${String(min).replace('.',',')} e ${String(max).replace('.',',')} ${unidade}`,true);
+    q(id).focus(); return null;
+  }
+  return v;
+}
+const LIM={idade:[10,100],peso:[25,350],altura:[100,250],qtd:[1,2000],kcal:[1,5000],macro:[0,500],
+  dur:[1,600],met:[1,20],cintura:[40,200],pescoco:[20,70],quadril:[50,200],dobra:[2,80]};
+
+// ═══ AVISOS DE ERRO DO LOGIN ═══
+function limparErro(form){const el=q(form+'-err');if(el)el.classList.remove('on');}
+
+// ═══ JANELA DE CONFIRMAÇÃO (no lugar do confirm do navegador) ═══
+function confirmar({titulo,texto,ok='Confirmar',perigo=false}){
+  return new Promise(resolve=>{
+    const fundo=document.createElement('div');
+    fundo.className='nc-modal-fundo';
+    fundo.innerHTML=`<div class="nc-modal" role="dialog" aria-modal="true" aria-labelledby="nc-m-t">
+      <h3 id="nc-m-t"></h3><p></p>
+      <div class="nc-modal-bts"><button class="btn btn-ghost" data-r="0">Cancelar</button><button class="btn ${perigo?'btn-red':'btn-lime'}" data-r="1"></button></div></div>`;
+    fundo.querySelector('h3').textContent=titulo;
+    fundo.querySelector('p').textContent=texto||'';
+    fundo.querySelector('[data-r="1"]').textContent=ok;
+    const fechar=r=>{fundo.classList.remove('on');setTimeout(()=>fundo.remove(),200);document.removeEventListener('keydown',tecla);resolve(r);};
+    const tecla=e=>{if(e.key==='Escape')fechar(false);};
+    fundo.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)fechar(b.dataset.r==='1');else if(e.target===fundo)fechar(false);});
+    document.addEventListener('keydown',tecla);
+    document.body.appendChild(fundo);
+    requestAnimationFrame(()=>fundo.classList.add('on'));
+    fundo.querySelector('[data-r="1"]').focus();
+  });
+}
+
+// ═══ SELETORES NO TEMA DO APP (no lugar da lista padrão do Android) ═══
+// O <select> original continua existindo (escondido) e guarda o valor; o botão só mostra e abre a lista.
+const _descValor=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
+Object.defineProperty(HTMLSelectElement.prototype,'value',{
+  configurable:true,
+  get(){return _descValor.get.call(this);},
+  set(v){_descValor.set.call(this,v);if(this._ncSync)this._ncSync();}
+});
+const SETA_SVG='<svg viewBox="0 0 12 8" aria-hidden="true"><path fill="currentColor" d="M6 8L0 0h12z"/></svg>';
+function rotuloDo(sel){
+  const l=sel.id?document.querySelector(`label[for="${sel.id}"]`):null;
+  return l?l.textContent.trim():'Escolha uma opção';
+}
+function criarSeletor(sel){
+  if(sel._ncBtn)return;
+  if(sel.dataset.ncManual){
+    const bt=q(sel.id+'-bt');
+    sel._ncBtn=bt;
+    sel._ncSync=()=>{const op=sel.options[sel.selectedIndex];set(sel.id+'-txt',op?op.textContent:'');};
+    sel._ncSync();
+    return;
+  }
+  const bt=document.createElement('button');
+  bt.type='button';bt.className='nc-select';
+  bt.setAttribute('aria-haspopup','listbox');
+  bt.innerHTML='<span class="nc-val"></span>'+SETA_SVG;
+  sel.classList.add('nc-nativo');
+  sel.insertAdjacentElement('afterend',bt);
+  sel._ncBtn=bt;
+  sel._ncSync=()=>{
+    const op=sel.options[sel.selectedIndex];
+    const v=bt.querySelector('.nc-val');
+    v.textContent=op?op.textContent:'';
+    v.classList.toggle('vazio',!op||op.value==='');
+    bt.setAttribute('aria-label',rotuloDo(sel)+': '+(op?op.textContent:''));
+  };
+  sel._ncSync();
+  bt.addEventListener('click',()=>abrirFolha(sel));
+}
+function abrirFolha(sel){
+  const bt=sel._ncBtn;bt.classList.add('aberto');
+  const fundo=document.createElement('div');fundo.className='nc-fundo';
+  let html=`<div class="nc-folha" role="dialog" aria-modal="true"><div class="nc-pegador"></div><div class="nc-folha-tit"></div><div class="nc-lista" role="listbox">`;
+  const opHtml=o=>`<button type="button" class="nc-op${o.selected?' sel':''}" role="option" aria-selected="${o.selected}" data-v="${esc(o.value)}"><span>${esc(o.textContent)}</span><span class="nc-marca"></span></button>`;
+  [...sel.children].forEach(c=>{
+    if(c.tagName==='OPTGROUP'){html+=`<div class="nc-grupo">${esc(c.label)}</div>`+[...c.children].map(opHtml).join('');}
+    else html+=opHtml(c);
+  });
+  html+='</div></div>';
+  fundo.innerHTML=html;
+  fundo.querySelector('.nc-folha-tit').textContent=rotuloDo(sel);
+  const fechar=()=>{fundo.classList.remove('on');bt.classList.remove('aberto');setTimeout(()=>fundo.remove(),200);document.removeEventListener('keydown',tecla);bt.focus();};
+  const tecla=e=>{if(e.key==='Escape')fechar();};
+  fundo.addEventListener('click',e=>{
+    const op=e.target.closest('.nc-op');
+    if(op){
+      const mudou=sel.value!==op.dataset.v;
+      sel.value=op.dataset.v;
+      if(mudou){sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));}
+      fechar();
+    }else if(e.target===fundo)fechar();
+  });
+  document.addEventListener('keydown',tecla);
+  document.body.appendChild(fundo);
+  requestAnimationFrame(()=>fundo.classList.add('on'));
+  const s=fundo.querySelector('.nc-op.sel')||fundo.querySelector('.nc-op');
+  if(s){s.scrollIntoView({block:'center'});s.focus();}
+}
+function criarSeletores(){document.querySelectorAll('select').forEach(criarSeletor);}
+
 // ═══ LOGIN UI ═══
 function abrirAuth(tab){
   q('auth-splash').classList.remove('on');
@@ -1243,7 +1447,7 @@ async function doForgot(){
 }
 
 async function doLogout(){
-  if(!confirm('Deseja sair?'))return;
+  if(!await confirmar({titulo:'Sair do app?',texto:'Você vai precisar entrar de novo com seu e-mail e senha.',ok:'Sair',perigo:true}))return;
   await window._fbFns.signOut(window._auth);
   location.reload();
 }
@@ -1282,22 +1486,26 @@ function alternarTema(e){
   const claro=!document.body.classList.contains('light');
   aplicarTema(claro);
   try{localStorage.setItem('nc_tema',claro?'claro':'escuro');}catch(err){}
-  if(q('page-graficos').classList.contains('on'))renderCharts();
+  if(q('page-dash').classList.contains('on'))renderCharts();
 }
 try{if(localStorage.getItem('nc_tema')==='claro')aplicarTema(true);}catch(e){}
 
 // ═══ NAV ═══
+function subPg(pagina,sub,bt){
+  const pai=q('page-'+pagina);
+  pai.querySelectorAll(':scope > .sub').forEach(s=>s.classList.toggle('on',s.id===pagina+'-'+sub));
+  const seg=q('seg-'+pagina);
+  seg.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',bt?b===bt:i===0));
+  if(pagina==='perfil'&&sub==='comp')preencherComposicao();
+  if(pagina==='dash')setTimeout(renderCharts,60);
+}
 function pg(id){
+  if(id==='gordura'){pg('perfil');subPg('perfil','comp',q('seg-perfil').children[1]);return;}
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
   document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
   q('page-'+id).classList.add('on');
   document.querySelectorAll('.nb').forEach(b=>{if(b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('on');});
-  if(id==='graficos')setTimeout(renderCharts,100);
-  if(id==='gordura'&&ST.profile&&(ST.profile.sex==='M'||ST.profile.sex==='F')){
-    ['bf-sex','jp-sex','bmi-sex'].forEach(i=>q(i).value=ST.profile.sex);
-    if(!q('bf-h').value&&ST.profile.height)q('bf-h').value=ST.profile.height;
-    tglHip();updJP();
-  }
+  if(id==='gordura'){id='perfil';}
   updDash();
   window.scrollTo(0,0);
 }
@@ -1481,17 +1689,18 @@ async function addFood(){
   if(!name){toast('Informe o alimento',true);return;}
   let cal,prot,carb,fat,qty;
   if(selF&&name===nfc(selF[0])){
-    qty=parseFloat(q('f-qty').value)||100;
+    qty=numEmFaixa('f-qty',...LIM.qtd,'a quantidade','g');if(qty===null)return;
     const r=qty/100;
     cal=Math.round(selF[1]*r);prot=parseFloat((selF[2]*r).toFixed(1));
     carb=parseFloat((selF[3]*r).toFixed(1));fat=parseFloat((selF[4]*r).toFixed(1));
   } else {
-    cal=parseFloat(q('m-cal').value)||0;
-    prot=parseFloat(q('m-prot').value)||0;
-    carb=parseFloat(q('m-carb').value)||0;
-    fat=parseFloat(q('m-fat').value)||0;
+    if(!q('m-cal').value){toast('Selecione um alimento ou use o modo manual',true);return;}
+    cal=numEmFaixa('m-cal',...LIM.kcal,'as calorias','kcal');if(cal===null)return;
+    prot=numEmFaixa('m-prot',...LIM.macro,'a proteína','g',false);if(prot===null&&q('m-prot').value)return;
+    carb=numEmFaixa('m-carb',...LIM.macro,'o carboidrato','g',false);if(carb===null&&q('m-carb').value)return;
+    fat=numEmFaixa('m-fat',...LIM.macro,'a gordura','g',false);if(fat===null&&q('m-fat').value)return;
+    prot=prot||0;carb=carb||0;fat=fat||0;
     qty=100;
-    if(!cal){toast('Selecione um alimento ou use o modo manual',true);return;}
   }
   const meal=q('f-meal').value,time=q('f-time').value||nowT();
   const food={id:Date.now(),roomId:-1,name,qty,cal:Math.round(cal),prot,carb,fat,meal,time,data:hoje()};
@@ -1521,8 +1730,8 @@ function delFood(id){
   if(food)removerItem('foods',food);
 }
 
-function clrFoods(){
-  if(!confirm('Limpar os alimentos de hoje?'))return;
+async function clrFoods(){
+  if(!await confirmar({titulo:'Limpar alimentos?',texto:'Todos os alimentos registrados hoje serão apagados do aparelho e da nuvem.',ok:'Limpar',perigo:true}))return;
   const lista=[...ST.foods];
   ST.foods=[];rndFoods();updDash();toast('Limpo');
   lista.forEach(f=>removerItem('foods',f));
@@ -1564,13 +1773,14 @@ function prvAct(){
   const met=parseFloat(q('a-met').value)||0,dur=parseFloat(q('a-dur').value)||0;
   const w=ST.profile?.weight||75;
   const kcal=Math.round(met*w*(dur/60));
-  set('a-prev',kcal>0?kcal:'—');return kcal;
+  set('a-prev',kcal>0?'−'+kcal:'—');return kcal;
 }
 
 async function addAct(){
   const type=q('a-type').value,name=nfc(q('a-name').value.trim())||type;
-  const dur=parseFloat(q('a-dur').value),met=parseFloat(q('a-met').value);
-  if(!name||!dur||!met){toast('Preencha todos os campos',true);return;}
+  if(!name){toast('Escolha o tipo de atividade',true);return;}
+  const dur=numEmFaixa('a-dur',...LIM.dur,'a duração','min');if(dur===null)return;
+  const met=numEmFaixa('a-met',...LIM.met,'o MET','');if(met===null)return;
   const kcal=prvAct();
   const act={id:Date.now(),roomId:-1,name,dur,met,kcal,icon:'',data:hoje()};
 
@@ -1582,6 +1792,8 @@ async function addAct(){
 
   ST.activities.push(act);
   rndActs();updDash();
+  // limpa o formulário para a estimativa não ficar parecendo uma atividade ainda registrada
+  q('a-type').value='';q('a-name').value='';q('a-dur').value='';q('a-met').value='';set('a-prev','—');
   if(falhouRoom)toast('Registrada, mas falhou no banco do aparelho',true);
   else toast('Atividade registrada');
 
@@ -1595,8 +1807,8 @@ function delAct(id){
   if(act)removerItem('activities',act);
 }
 
-function clrActs(){
-  if(!confirm('Limpar as atividades de hoje?'))return;
+async function clrActs(){
+  if(!await confirmar({titulo:'Limpar atividades?',texto:'Todas as atividades registradas hoje serão apagadas do aparelho e da nuvem.',ok:'Limpar',perigo:true}))return;
   const lista=[...ST.activities];
   ST.activities=[];rndActs();updDash();toast('Limpo');
   lista.forEach(a=>removerItem('activities',a));
@@ -1623,7 +1835,14 @@ function saveProf(origem){
   if(usarSocial&&!nomeSocial){toast('Informe o nome social',true);return;}
   const sx=baseCalc();
   const ident={name,genero,generoOutro:genero==='O'?nfc(q('p-outro').value.trim()):'',usarSocial,nomeSocial};
-  const age=+q('p-age').value||+old.age||0,wt=+q('p-wt').value||+old.weight||0,ht=+q('p-ht').value||+old.height||0;
+  let age,wt,ht;
+  if(origem==='perfil'){
+    age=numEmFaixa('p-age',...LIM.idade,'a idade','anos');if(age===null)return;
+    wt=numEmFaixa('p-wt',...LIM.peso,'o peso','kg');if(wt===null)return;
+    ht=numEmFaixa('p-ht',...LIM.altura,'a altura','cm');if(ht===null)return;
+  }else{
+    age=+old.age||0;wt=+old.weight||0;ht=+old.height||0;
+  }
   const act=+q('p-act').value,goal=q('p-goal').value;
 
   // Sem medidas ainda: salva só os dados do usuário
@@ -1663,7 +1882,7 @@ function updProfUI(){
   const pre=(id,v)=>{if(v!==undefined&&v!==null&&v!==''&&v!==0)q(id).value=v;};
   pre('p-name',p.name);pre('p-age',p.age);pre('p-wt',p.weight);pre('p-ht',p.height);
   pre('p-act',p.act);pre('p-goal',p.goal);
-  q('p-sx').value=p.genero||normSexo(p.sex)||'';
+  q('p-sx').value=(p.genero!==undefined&&p.genero!==null)?p.genero:normSexo(p.sex);
   q('p-base').value=normSexo(p.sex);
   q('p-outro').value=p.generoOutro||'';
   q('p-usesocial').checked=!!p.usarSocial;
@@ -1696,7 +1915,29 @@ function updProfUI(){
 });
 
 // ═══ BODY FAT ═══
+// Preenche os campos com o que já está salvo no perfil e com as últimas medidas usadas
+function preencherComposicao(){
+  const p=ST.profile||{};
+  const poe=(id,v)=>{if(v!==undefined&&v!==null&&v!==''&&v!==0&&!q(id).value)q(id).value=v;};
+  if(p.sex==='M'||p.sex==='F')['bf-sex','jp-sex','bmi-sex'].forEach(i=>q(i).value=p.sex);
+  poe('bf-h',p.height);poe('bmi-h',p.height);poe('bmi-w',p.weight);poe('jp-age',p.age);poe('bmi-age',p.age);
+  const m=p.medidas||{};
+  poe('bf-w',m.cintura);poe('bf-n',m.pescoco);poe('bf-hip',m.quadril);
+  poe('jp-s1',m.dobra1);poe('jp-s2',m.dobra2);poe('jp-s3',m.dobra3);
+  tglHip();updJP();
+}
+function guardarMedidas(novas){
+  if(!window._uid)return;
+  ST.profile=ST.profile||{};
+  ST.profile.medidas={...(ST.profile.medidas||{}),...novas};
+  salvarExtrasLocal(ST.profile);
+  try{
+    const {doc,setDoc}=window._fbFns;
+    setDoc(doc(window._db,'users',window._uid,'data','profile'),{medidas:ST.profile.medidas},{merge:true}).catch(()=>{});
+  }catch(e){}
+}
 function tglBF(){
+  preencherComposicao();
   const m=q('bf-method').value;
   q('bf-navy').style.display=m==='navy'?'block':'none';
   q('bf-jp').style.display=m==='jp'?'block':'none';
@@ -1712,20 +1953,31 @@ function updJP(){
 function calcBF(){
   const method=q('bf-method').value;let pct=0,label='';
   if(method==='navy'){
-    const sex=q('bf-sex').value,h=+q('bf-h').value,w=+q('bf-w').value,n=+q('bf-n').value,hip=+q('bf-hip').value;
-    if(!h||!w||!n){toast('Preencha todos os campos',true);return;}
-    if(sex==='F'&&!hip){toast('Informe o quadril',true);return;}
+    const sex=q('bf-sex').value;
+    const h=numEmFaixa('bf-h',...LIM.altura,'a altura','cm');if(h===null)return;
+    const w=numEmFaixa('bf-w',...LIM.cintura,'a cintura','cm');if(w===null)return;
+    const n=numEmFaixa('bf-n',...LIM.pescoco,'o pescoço','cm');if(n===null)return;
+    let hip=0;
+    if(sex==='F'){hip=numEmFaixa('bf-hip',...LIM.quadril,'o quadril','cm');if(hip===null)return;}
+    if(w<=n){toast('A cintura precisa ser maior que o pescoço',true);q('bf-w').focus();return;}
+    guardarMedidas(sex==='F'?{cintura:w,pescoco:n,quadril:hip}:{cintura:w,pescoco:n});
     pct=sex==='M'?86.010*Math.log10(w-n)-70.041*Math.log10(h)+36.76:163.205*Math.log10(w+hip-n)-97.684*Math.log10(h)-78.387;
     label='Método U.S. Navy';
   }else if(method==='jp'){
-    const sex=q('jp-sex').value,age=+q('jp-age').value,s1=+q('jp-s1').value,s2=+q('jp-s2').value,s3=+q('jp-s3').value;
-    if(!age||!s1||!s2||!s3){toast('Preencha todos os campos',true);return;}
+    const sex=q('jp-sex').value;
+    const age=numEmFaixa('jp-age',...LIM.idade,'a idade','anos');if(age===null)return;
+    const s1=numEmFaixa('jp-s1',...LIM.dobra,'a 1ª dobra','mm');if(s1===null)return;
+    const s2=numEmFaixa('jp-s2',...LIM.dobra,'a 2ª dobra','mm');if(s2===null)return;
+    const s3=numEmFaixa('jp-s3',...LIM.dobra,'a 3ª dobra','mm');if(s3===null)return;
+    guardarMedidas({dobra1:s1,dobra2:s2,dobra3:s3});
     const sum=s1+s2+s3;
     const d=sex==='M'?1.10938-.0008267*sum+.0000016*sum*sum-.0002574*age:1.0994921-.0009929*sum+.0000023*sum*sum-.0001392*age;
     pct=(4.95/d-4.50)*100;label='Jackson-Pollock';
   }else{
-    const sex=q('bmi-sex').value,age=+q('bmi-age').value,w=+q('bmi-w').value,h=+q('bmi-h').value;
-    if(!age||!w||!h){toast('Preencha todos os campos',true);return;}
+    const sex=q('bmi-sex').value;
+    const age=numEmFaixa('bmi-age',...LIM.idade,'a idade','anos');if(age===null)return;
+    const w=numEmFaixa('bmi-w',...LIM.peso,'o peso','kg');if(w===null)return;
+    const h=numEmFaixa('bmi-h',...LIM.altura,'a altura','cm');if(h===null)return;
     const bmi=w/((h/100)**2);
     pct=1.20*bmi+0.23*age-(sex==='M'?10.8:0)-5.4;label='Deurenberg (IMC)';
   }
@@ -1752,6 +2004,7 @@ function calcBF(){
 
 // ═══ DASHBOARD ═══
 function updDash(){
+  if(q('page-dash').classList.contains('on'))setTimeout(renderCharts,60);
   const t=getFT(),out=getAT(),net=Math.round(t.cal-out),p=ST.profile;
   const target=p&&p.gc?p.gc[p.goal]:2000;
   atualizarNome();
@@ -1809,31 +2062,71 @@ function updDash(){
 // ═══ CHARTS ═══
 let CH={};
 function renderCharts(){
-  Object.values(CH).forEach(c=>c&&c.destroy());
-  const t=getFT(),out=getAT(),p=ST.profile,target=p?.gc?.[p.goal]||0,net=Math.round(t.cal-out);
-  const gc='rgba(255,255,255,.05)',tc='#8a93a6';
+  if(typeof Chart==='undefined'||!q('ch-sem'))return;
+  Object.values(CH).forEach(c=>c&&c.destroy());CH={};
+  const p=ST.profile,target=p?.gc?.[p.goal]||0;
+  const claro=document.body.classList.contains('light');
+  const gc=claro?'rgba(0,0,0,.06)':'rgba(255,255,255,.05)',tc=claro?'#5b6474':'#8a93a6';
   Chart.defaults.color=tc;Chart.defaults.font.family="'Barlow',sans-serif";Chart.defaults.font.size=12;
+
+  // período: últimos 7 dias ou do dia 1 do mês até hoje
+  const periodo=q('h-periodo')?q('h-periodo').value:'7';
   const dia0=hoje();
   const dias=[];
-  for(let i=6;i>=0;i--)dias.push(dataMais(dia0,-i));
+  if(periodo==='mes'){
+    const n=Number(dia0.slice(8,10));
+    for(let i=n-1;i>=0;i--)dias.push(dataMais(dia0,-i));
+  }else{
+    for(let i=6;i>=0;i--)dias.push(dataMais(dia0,-i));
+  }
+  const nome=periodo==='mes'?'do mês':'da semana';
   const res=dias.map(d=>resumoDoDia(d));
+
+  // gráfico do período
   const conjuntos=[
-    {type:'bar',label:'Ingerido',data:res.map(r=>r.cal),backgroundColor:'rgba(200,255,0,.75)',borderColor:'#c8ff00',borderWidth:2,borderRadius:8},
-    {type:'bar',label:'Gasto',data:res.map(r=>r.gasto),backgroundColor:'rgba(255,59,48,.6)',borderColor:'#ff3b30',borderWidth:2,borderRadius:8}
+    {type:'bar',label:'Ingerido',data:res.map(r=>r.cal),backgroundColor:'rgba(200,255,0,.75)',borderColor:'#c8ff00',borderWidth:periodo==='mes'?1:2,borderRadius:periodo==='mes'?4:8},
+    {type:'bar',label:'Gasto',data:res.map(r=>r.gasto),backgroundColor:'rgba(255,59,48,.6)',borderColor:'#ff3b30',borderWidth:periodo==='mes'?1:2,borderRadius:periodo==='mes'?4:8}
   ];
   if(target>0)conjuntos.push({type:'line',label:'Meta',data:dias.map(()=>target),borderColor:'#00d4ff',borderDash:[6,4],borderWidth:2,pointRadius:0,fill:false});
-  CH.sem=new Chart(q('ch-sem'),{data:{labels:dias.map(d=>dataBR(d).slice(0,5)),datasets:conjuntos},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{padding:8,boxWidth:8}}},scales:{x:{grid:{color:gc}},y:{grid:{color:gc},beginAtZero:true}}}});
+  const rotulos=periodo==='mes'?dias.map(d=>d.slice(8,10)):dias.map(d=>dataBR(d).slice(0,5));
+  CH.sem=new Chart(q('ch-sem'),{data:{labels:rotulos,datasets:conjuntos},options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{padding:8,boxWidth:8}}},
+    scales:{x:{grid:{color:gc},ticks:{autoSkip:true,maxTicksLimit:periodo==='mes'?10:7,maxRotation:0}},y:{grid:{color:gc},beginAtZero:true}}}});
+
+  // médias
   const comRegistro=res.filter(r=>r.f.length);
   const media=comRegistro.length?Math.round(comRegistro.reduce((t,r)=>t+r.cal,0)/comRegistro.length):0;
-  set('ch-sem-info',comRegistro.length?`Média nos dias com registro: ${media} kcal (${comRegistro.length} de 7 dias)`:'Sem registros nos últimos 7 dias');
-  CH.cal=new Chart(q('ch-cal'),{type:'bar',data:{labels:['Ingerido','Gasto','Meta'],datasets:[{data:[Math.round(t.cal),Math.round(out),target],backgroundColor:['rgba(200,255,0,.75)','rgba(255,59,48,.75)','rgba(0,212,255,.35)'],borderColor:['#c8ff00','#ff3b30','#00d4ff'],borderWidth:2,borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:gc}},y:{grid:{color:gc}}}}});
-  CH.mac=new Chart(q('ch-mac'),{type:'doughnut',data:{labels:['Proteína','Carboidrato','Gordura'],datasets:[{data:[Math.round(t.prot*4)||0,Math.round(t.carb*4)||0,Math.round(t.fat*9)||0],backgroundColor:['rgba(0,212,255,.8)','rgba(255,209,102,.8)','rgba(255,140,0,.8)'],borderColor:['#00d4ff','#ffd166','#ff8c00'],borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'bottom',labels:{padding:12,boxWidth:10,color:tc}}}}});
-  CH.foods=new Chart(q('ch-foods'),{type:'bar',data:{labels:ST.foods.length?ST.foods.map(f=>f.name.substring(0,8)):['—'],datasets:[{label:'Prot',data:ST.foods.map(f=>f.prot),backgroundColor:'rgba(0,212,255,.7)',borderRadius:4},{label:'Carb',data:ST.foods.map(f=>f.carb),backgroundColor:'rgba(255,209,102,.7)',borderRadius:4},{label:'Gord',data:ST.foods.map(f=>f.fat),backgroundColor:'rgba(255,140,0,.7)',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{padding:8,boxWidth:8}}},scales:{x:{grid:{color:gc}},y:{grid:{color:gc}}}}});
-  CH.gauge=new Chart(q('ch-gauge'),{type:'doughnut',data:{labels:['Consumido','Restante'],datasets:[{data:[Math.max(0,net),Math.max(0,target-Math.max(0,net))],backgroundColor:[net>target?'rgba(255,59,48,.8)':'rgba(200,255,0,.8)','rgba(255,255,255,.04)'],borderColor:[net>target?'#ff3b30':'#c8ff00','rgba(255,255,255,.05)'],borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{position:'bottom',labels:{padding:12,boxWidth:10}},tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${ctx.raw} kcal`}}}}});
+  set('ch-sem-info',comRegistro.length?`Média nos dias com registro: ${media} kcal (${comRegistro.length} de ${dias.length} dias)`:'Sem registros neste período');
+  set('h-med-tit','Média '+nome);
+  set('h-med-in',comRegistro.length?media:'—');
+  const comGasto=res.filter(r=>r.a.length);
+  set('h-med-out',comGasto.length?Math.round(comGasto.reduce((t,r)=>t+r.gasto,0)/comGasto.length):'—');
+  set('h-dias',comRegistro.length+'/'+dias.length);
+
+  // consumo médio do período comparado à meta
+  const acima=target>0&&media>target;
+  CH.gauge=new Chart(q('ch-gauge'),{type:'doughnut',data:{labels:acima?['Meta','Acima da meta']:['Média consumida','Até a meta'],
+    datasets:[{data:acima?[target,media-target]:[media,Math.max(0,target-media)],
+      backgroundColor:acima?['rgba(200,255,0,.8)','rgba(255,59,48,.8)']:['rgba(200,255,0,.8)',claro?'rgba(0,0,0,.06)':'rgba(255,255,255,.06)'],
+      borderColor:acima?['#c8ff00','#ff3b30']:['#c8ff00',claro?'rgba(0,0,0,.08)':'rgba(255,255,255,.08)'],borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'bottom',labels:{padding:12,boxWidth:10}},tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${ctx.raw} kcal`}}}}});
+  set('h-gauge-info',!target?'Salve seu perfil para ter uma meta':!comRegistro.length?'Sem registros neste período':
+    acima?`Média de ${media} kcal/dia, ${media-target} acima da meta de ${target}`:`Média de ${media} kcal/dia, ${Math.round(media/target*100)}% da meta de ${target}`);
+
+  // distribuição de macros do período (em calorias de cada macro)
+  const sp=res.reduce((t,r)=>t+r.prot,0),sc=res.reduce((t,r)=>t+r.carb,0),sg=res.reduce((t,r)=>t+r.fat,0);
+  const kp=Math.round(sp*4),kc=Math.round(sc*4),kg=Math.round(sg*9),tot=kp+kc+kg;
+  CH.mac=new Chart(q('ch-mac'),{type:'doughnut',data:{labels:['Proteína','Carboidrato','Gordura'],
+    datasets:[{data:tot?[kp,kc,kg]:[1,1,1],backgroundColor:tot?['rgba(0,212,255,.8)','rgba(255,209,102,.8)','rgba(255,140,0,.8)']:[gc,gc,gc],borderColor:['#00d4ff','#ffd166','#ff8c00'],borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'bottom',labels:{padding:12,boxWidth:10}},
+      tooltip:{enabled:!!tot,callbacks:{label:ctx=>` ${ctx.label}: ${Math.round(ctx.raw/tot*100)}%`}}}}});
+  set('h-mac-info',tot?`Proteína ${Math.round(kp/tot*100)}% · Carboidrato ${Math.round(kc/tot*100)}% · Gordura ${Math.round(kg/tot*100)}%`:'Sem registros neste período');
 }
+
 
 // ═══ INIT ═══
 function initApp(){
+  criarSeletores();
   q('f-time').value=nowT();
   buildQuick();
   if(ST.profile)updProfUI();
@@ -1871,7 +2164,13 @@ window.calcBF=calcBF;
 window.tglGenero=tglGenero;
 window.tglSocial=tglSocial;
 window.atualizarNome=atualizarNome;
+window.subPg=subPg;
+window.salvarHistoricoNuvem=salvarHistoricoNuvem;
+window.lerHistoricoNuvem=lerHistoricoNuvem;
 window.checarSenha=checarSenha;
+window.limparErro=limparErro;
+window.confirmar=confirmar;
+criarSeletores();
 window.abrirMenu=abrirMenu;
 window.fecharMenu=fecharMenu;
 window.alternarTema=alternarTema;
